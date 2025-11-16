@@ -1,6 +1,3 @@
-import warnings
-warnings.filterwarnings('ignore', category=UserWarning, module='langchain_core._api.deprecation')
-
 from langchain_openai import AzureOpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.document_loaders import PyPDFLoader
@@ -37,6 +34,7 @@ embedding_model = AzureOpenAIEmbeddings(
     model="text-embedding-ada-002",
     api_version=os.getenv('AZURE_API_VERSION')
 )
+
 
 vector_store = QdrantVectorStore.from_documents(
     documents=chunks,

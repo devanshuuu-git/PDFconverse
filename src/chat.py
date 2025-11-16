@@ -28,7 +28,6 @@ vector_db = QdrantVectorStore.from_existing_collection(
 # User query
 user_query = input("Enter your query : ")
 
-
 # Find relevant chunks from the vector database
 search_result = vector_db.similarity_search(query=user_query)
 

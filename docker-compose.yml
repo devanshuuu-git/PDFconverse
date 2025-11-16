@@ -1,5 +1,25 @@
+# services:
+#   vector-db:
+#     image: qdrant/qdrant
+#     ports:
+#       - 6333:6333
+
+
+version: '3.8'
+
 services:
   vector-db:
-    image: qdrant/qdrant
+    image: qdrant/qdrant:latest
+    container_name: pdfconverse_qdrant
     ports:
-      - 6333:6333
+      - "6333:6333"
+      - "6334:6334"  # gRPC port (optional, for advanced use)
+    restart: unless-stopped
+    environment:
+      - QDRANT__SERVICE__GRPC_PORT=6334
+    networks:
+      - pdfconverse_network
+
+networks:
+  pdfconverse_network:
+    driver: bridge
